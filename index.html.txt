@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KOKORO — Хрустящие крылышки комбо в Бишкеке | Заказ за 30 секунд</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              dark: '#12100E',
+              card: '#1C1917',
+              surface: '#26221F',
+              amber: '#F59E0B',
+              orange: '#EA580C',
+              red: '#DC2626',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Плавные кастомные эффекты и скроллбар */
+    body {
+      background-color: #12100E;
+      color: #FAFAF9;
+      font-family: 'Inter', sans-serif;
+    }
+    .crispy-glow {
+      box-shadow: 0 20px 50px -12px rgba(234, 88, 12, 0.35);
+    }
+    .glass-panel {
+      background: rgba(28, 25, 23, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(1.5deg); }
+    }
+    .animate-float {
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-orange-500 selection:text-white pb-24 md:pb-0">
+
+  <!-- Уведомление (Toast) вместо alert() -->
+  <div id="toast" class="fixed top-5 right-5 z-50 hidden max-w-sm rounded-2xl bg-stone-800 border border-orange-500/40 px-4 py-3 text-sm text-white shadow-2xl transition-all duration-300">
+    <div class="flex items-center gap-3">
+      <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-orange-500/20 text-orange-400">✓</span>
+      <p id="toast-message" class="font-medium leading-snug"></p>
+    </div>
+  </div>
+
+  <!-- Шапка сайта -->
+  <header class="sticky top-0 z-40 border-b border-stone-800/80 glass-panel">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
+      <!-- Логотип -->
+      <a href="#" class="flex items-center gap-2.5 group">
+        <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400 via-orange-500 to-red-600 text-xl font-black text-stone-950 shadow-lg shadow-orange-500/25 transition-transform group-hover:scale-105">
+          🍗
+        </div>
+        <div>
+          <span class="block text-lg font-black tracking-tight text-white leading-none">KOKORO</span>
+          <span class="text-[11px] font-medium text-amber-400">Бишкек • 12:00 – 00:00</span>
+        </div>
+      </a>
+
+      <!-- Навигация (Desktop) -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-stone-300">
+        <a href="#order-section" class="hover:text-amber-400 transition-colors">Оформить заказ</a>
+        <a href="#pickup-section" class="hover:text-amber-400 transition-colors">Адреса самовывоза</a>
+        <a href="#reviews-section" class="hover:text-amber-400 transition-colors">Отзывы <span id="nav-rating-badge" class="ml-1 rounded-full bg-amber-500/15 px-2 py-0.5 text-xs font-bold text-amber-400">4.9 ★</span></a>
+        <a href="#support-section" class="hover:text-amber-400 transition-colors">Поддержка</a>
+      </nav>
+
+      <!-- Быстрый звонок / заказ -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <a href="tel:+996707581771" class="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-stone-700 bg-stone-800/80 px-3.5 py-2 text-xs font-semibold text-stone-200 hover:border-amber-500/50 hover:text-white transition">
+          <span>📞</span> +996 707 581 771
+        </a>
+        <a href="#order-section" class="rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 px-4 py-2.5 text-xs sm:text-sm font-bold text-stone-950 shadow-lg shadow-orange-600/25 hover:brightness-110 active:scale-95 transition">
+          Заказать 1 400 с
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Первый экран (Hero) + Главная карточка комбо -->
+  <section class="relative overflow-hidden pt-6 pb-12 sm:pt-12 sm:pb-16">
+    <!-- Декоративное свечение на фоне -->
+    <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 h-96 w-[90vw] max-w-4xl rounded-full bg-orange-600/15 blur-3xl"></div>
+
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
+        
+        <!-- Левая колонка: Оффер и преимущества -->
+        <div class="lg:col-span-6 space-y-5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-bold text-emerald-400">
+              <span>✓</span> Халяль 100%
+            </span>
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-xs font-bold text-amber-400">
+              <span>🔥</span> Горячее ведро
+            </span>
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-stone-700 bg-stone-800/90 px-3 py-1 text-xs font-semibold text-stone-300">
+              <span>🕛</span> 12:00 – 00:00
+            </span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white leading-[1.12]">
+            Хрустящие крылышки <span class="bg-gradient-to-r from-amber-400 via-orange-500 to-red-500 bg-clip-text text-transparent">комбо в Бишкеке</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-stone-300 leading-relaxed max-w-xl">
+            Один идеальный сет — готовим горячим прямо перед отправкой к вашему столу. Никаких долгих выборов: зашли, нажали кнопку и через 30–50 минут хрустящее ведро у вас.
+          </p>
+
+          <!-- Визуальный блок состава с SVG иллюстрацией ведра -->
+          <div class="rounded-3xl border border-stone-800 bg-stone-900/90 p-4 sm:p-5">
+            <div class="flex items-center gap-4">
+              <!-- Авторская SVG иллюстрация ведра с крылышками -->
+              <div class="shrink-0 animate-float">
+                <svg class="h-24 w-24 sm:h-28 sm:w-28" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="60" cy="60" r="56" fill="url(#bucketBg)" fill-opacity="0.18"/>
+                  <!-- Крылышки сверху -->
+                  <ellipse cx="42" cy="44" rx="14" ry="9" transform="rotate(-25 42 44)" fill="#D97706"/>
+                  <ellipse cx="62" cy="39" rx="15" ry="10" transform="rotate(10 62 39)" fill="#EA580C"/>
+                  <ellipse cx="79" cy="45" rx="13" ry="9" transform="rotate(28 79 45)" fill="#F59E0B"/>
+                  <ellipse cx="52" cy="48" rx="14" ry="9" transform="rotate(-8 52 48)" fill="#B45309"/>
+                  <ellipse cx="70" cy="49" rx="13" ry="8" transform="rotate(15 70 49)" fill="#D97706"/>
+                  <!-- Ведро -->
+                  <path d="M28 52H92L83 102C82.4 105.4 79.4 108 76 108H44C40.6 108 37.6 105.4 37 102L28 52Z" fill="url(#bucketGrad)"/>
+                  <path d="M25 50C25 48.3 26.3 47 28 47H92C93.7 47 95 48.3 95 50V53C95 54.7 93.7 56 92 56H28C26.3 56 25 54.7 25 53V50Z" fill="#FAFAF9"/>
+                  <!-- Полоски и лого -->
+                  <path d="M44 56L48 108H56L54 56H44Z" fill="#DC2626" fill-opacity="0.85"/>
+                  <path d="M66 56L64 108H72L76 56H66Z" fill="#DC2626" fill-opacity="0.85"/>
+                  <rect x="41" y="71" width="38" height="16" rx="8" fill="#12100E"/>
+                  <text x="60" y="82" text-anchor="middle" fill="#FBBF24" font-size="8" font-weight="900" font-family="Inter, sans-serif">KOKORO</text>
+                  <defs>
+                    <radialGradient id="bucketBg" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(60 60) rotate(90) scale(56)">
+                      <stop stop-color="#F59E0B"/>
+                      <stop offset="1" stop-color="#EA580C" stop-opacity="0"/>
+                    </radialGradient>
+                    <linearGradient id="bucketGrad" x1="28" y1="52" x2="92" y2="108" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#FAFAF9"/>
+                      <stop offset="1" stop-color="#E7E5E4"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </div>
+
+              <div class="space-y-1.5">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-400">Фирменное комбо на компанию</div>
+                <div class="text-lg sm:text-xl font-extrabold text-white">Ведро KOKORO (хватает на 3–4 чел.)</div>
+                <p class="text-xs sm:text-sm text-stone-400">Свежая курица халяль в секретной хрустящей панировке + золотистые дольки картофеля.</p>
+              </div>
+            </div>
+
+            <!-- 4 элемента комбо -->
+            <div class="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              <div class="rounded-2xl bg-stone-800/90 p-3 border border-stone-700/60">
+                <div class="text-lg">🍗</div>
+                <div class="mt-1 text-sm font-extrabold text-white">25 шт.</div>
+                <div class="text-xs text-stone-400">хрустящих крылышек</div>
+              </div>
+              <div class="rounded-2xl bg-stone-800/90 p-3 border border-stone-700/60">
+                <div class="text-lg">🥔</div>
+                <div class="mt-1 text-sm font-extrabold text-white">1 кг</div>
+                <div class="text-xs text-stone-400">картофель по-деревенски</div>
+              </div>
+              <div class="rounded-2xl bg-stone-800/90 p-3 border border-stone-700/60">
+                <div class="text-lg">🥣</div>
+                <div class="mt-1 text-sm font-extrabold text-white">3 соуса</div>
+                <div class="text-xs text-stone-400">больших фирменных</div>
+              </div>
+              <div class="rounded-2xl bg-stone-800/90 p-3 border border-stone-700/60">
+                <div class="text-lg">🥤</div>
+                <div class="mt-1 text-sm font-extrabold text-white">1 литр</div>
+                <div class="text-xs text-stone-400">Coca-Cola холодная</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Правая колонка: Интерактивная карточка быстрого выбора комбо -->
+        <div class="lg:col-span-6">
+          <div class="rounded-3xl border-2 border-orange-500/40 bg-stone-900 p-5 sm:p-7 crispy-glow">
+            <div class="flex items-start justify-between gap-4 border-b border-stone-800 pb-4">
+              <div>
+                <span class="inline-block rounded-lg bg-orange-500/15 px-2.5 py-1 text-xs font-bold text-orange-400">ХИТ БИШКЕКА</span>
+                <h2 class="mt-1.5 text-2xl sm:text-3xl font-black text-white">Комбо KOKORO</h2>
+              </div>
+              <div class="text-right">
+                <div class="text-2xl sm:text-3xl font-black text-amber-400">1 400 сом</div>
+                <div class="text-xs text-stone-400">за 1 полное ведро</div>
+              </div>
+            </div>
+
+            <!-- Выбор количества -->
+            <div class="mt-5 flex items-center justify-between rounded-2xl bg-stone-800/80 p-3.5 border border-stone-700/60">
+              <div>
+                <div class="text-sm font-bold text-white">Количество комбо</div>
+                <div class="text-xs text-stone-400">По 25 крылышек в каждом</div>
+              </div>
+              <div class="flex items-center gap-3">
+                <button type="button" id="hero-qty-minus" aria-label="Уменьшить количество" class="flex h-10 w-10 items-center justify-center rounded-xl bg-stone-700 text-lg font-bold text-white hover:bg-stone-600 active:scale-95 transition">−</button>
+                <span id="hero-qty-display" class="w-7 text-center text-xl font-black text-white">1</span>
+                <button type="button" id="hero-qty-plus" aria-label="Увеличить количество" class="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500 text-lg font-black text-stone-950 hover:bg-amber-400 active:scale-95 transition">+</button>
+              </div>
+            </div>
+
+            <!-- Выбор 3 соусов -->
+            <div class="mt-5">
+              <div class="flex items-center justify-between mb-2.5">
+                <label class="text-sm font-bold text-white">Выберите набор соусов (3 шт. включено)</label>
+                <span class="text-xs text-amber-400 font-semibold">Входит в цену</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2" id="sauce-preset-group">
+                <button type="button" data-sauce="Фирменный микс (Чесночный + Сырный + Барбекю)" class="sauce-btn active-sauce rounded-xl border-2 border-amber-500 bg-amber-500/15 p-3 text-left transition">
+                  <div class="text-xs font-extrabold text-amber-400">🔥 Хит-микс</div>
+                  <div class="mt-0.5 text-xs text-stone-200 leading-snug">Чесночный, Сырный, BBQ</div>
+                </button>
+                <button type="button" data-sauce="Острый набор (2 Чили + Чесночный)" class="sauce-btn rounded-xl border border-stone-700 bg-stone-800/70 p-3 text-left hover:border-stone-500 transition">
+                  <div class="text-xs font-extrabold text-white">🌶️ Поострее</div>
+                  <div class="mt-0.5 text-xs text-stone-400 leading-snug">2 Острых чили + Чесночный</div>
+                </button>
+                <button type="button" data-sauce="Сырный бум (2 Сырных + Кисло-сладкий)" class="sauce-btn rounded-xl border border-stone-700 bg-stone-800/70 p-3 text-left hover:border-stone-500 transition">
+                  <div class="text-xs font-extrabold text-white">🧀 Нежный</div>
+                  <div class="mt-0.5 text-xs text-stone-400 leading-snug">2 Сырных + Кисло-сладкий</div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Быстрая кнопка перехода к оформлению -->
+            <div class="mt-6 space-y-3">
+              <a href="#order-section" class="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-amber-400 via-orange-500 to-red-600 px-6 py-4 text-base sm:text-lg font-black text-stone-950 shadow-xl shadow-orange-600/30 hover:brightness-110 active:scale-[0.99] transition">
+                <span>Заказать комбо сейчас</span>
+                <span>•</span>
+                <span id="hero-total-btn">1 400 сом</span>
+              </a>
+              <p class="text-center text-xs text-stone-400">
+                Оплата при получении или переводом МБанк / О!Деньги • Без предоплаты на сайте
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Секция 2: Мгновенное оформление заказа в 2 клика -->
+  <section id="order-section" class="py-10 sm:py-14 border-t border-stone-800/80 bg-stone-950/60">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6">
+      <div class="text-center max-w-xl mx-auto mb-8">
+        <span class="rounded-full bg-orange-500/15 px-3 py-1 text-xs font-bold text-orange-400">ОФОРМЛЕНИЕ ЗА 30 СЕКУНД</span>
+        <h2 class="mt-2 text-2xl sm:text-4xl font-black text-white">Быстрый заказ комбо</h2>
+        <p class="mt-2 text-sm text-stone-400">Выберите доставку по Бишкеку или бесплатный самовывоз из удобной точки.</p>
+      </div>
+
+      <form id="order-form" class="rounded-3xl border border-stone-800 bg-stone-900 p-5 sm:p-8 shadow-2xl space-y-6">
+        
+        <!-- Шаг 1: Переключатель Доставка / Самовывоз -->
+        <div>
+          <label class="block text-sm font-bold text-stone-300 mb-2.5">1. Как вы хотите получить заказ?</label>
+          <div class="grid grid-cols-2 gap-3 rounded-2xl bg-stone-950 p-1.5 border border-stone-800">
+            <button type="button" id="tab-delivery" class="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 py-3.5 px-3 text-sm sm:text-base font-extrabold text-stone-950 shadow transition">
+              <span>🛵</span> Доставка по Бишкеку
+            </button>
+            <button type="button" id="tab-pickup" class="flex items-center justify-center gap-2 rounded-xl py-3.5 px-3 text-sm sm:text-base font-bold text-stone-300 hover:text-white transition">
+              <span>🏪</span> Самовывоз (0 сом)
+            </button>
+          </div>
+        </div>
+
+        <!-- Поля для ДОСТАВКИ -->
+        <div id="delivery-fields" class="space-y-4 rounded-2xl bg-stone-800/50 p-4 sm:p-5 border border-stone-800">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="delivery-district" class="block text-xs font-bold uppercase tracking-wider text-stone-400 mb-1.5">Район / ориентир</label>
+              <select id="delivery-district" class="w-full rounded-xl border border-stone-700 bg-stone-900 px-3.5 py-3 text-sm text-white focus:border-amber-500 focus:outline-none">
+                <option value="Центр / ЦУМ / Филармония">Центр / ЦУМ / Филармония</option>
+                <option value="Южные микрорайоны (3–12 мкр, Асанбай)">Южные микрорайоны (3–12 мкр, Асанбай)</option>
+                <option value="Джал / Ахунбаева / Политех">Джал / Ахунбаева / Политех</option>
+                <option value="Кок-Жар / Тунгуч / Горького">Кок-Жар / Тунгуч / Горького</option>
+                <option value="Восток-5 / Аламедин / Лебединовка">Восток-5 / Аламедин / Лебединовка</option>
+                <option value="Запад / Ошский рынок / Пишпек">Запад / Ошский рынок / Пишпек</option>
+                <option value="Другой район Бишкека">Другой район Бишкека</option>
+              </select>
+            </div>
+            <div>
+              <label for="delivery-address" class="block text-xs font-bold uppercase tracking-wider text-stone-400 mb-1.5">Улица, дом, квартира *</label>
+              <input type="text" id="delivery-address" placeholder="Например: ул. Киевская 114, кв. 25" class="w-full rounded-xl border border-stone-700 bg-stone-900 px-3.5 py-3 text-sm text-white placeholder-stone-500 focus:border-amber-500 focus:outline-none" />
+            </div>
+          </div>
+
+          <!-- Чекбокс подъём до двери +50 сом -->
+          <label class="flex items-start gap-3 cursor-pointer rounded-xl border border-stone-700/80 bg-stone-900/90 p-3.5 hover:border-amber-500/40 transition">
+            <input type="checkbox" id="door-delivery-checkbox" class="mt-1 h-5 w-5 rounded border-stone-600 text-amber-500 focus:ring-amber-500 accent-amber-500" />
+            <div class="flex-1">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-bold text-white">Подъём до двери квартиры</span>
+                <span class="rounded-lg bg-amber-500/15 px-2 py-0.5 text-xs font-bold text-amber-400">+50 сом</span>
+              </div>
+              <p class="mt-0.5 text-xs text-stone-400">Курьер поднимется прямо к вашей двери. Сама доставка оплачивается курьеру по тарифу службы доставки при получении.</p>
+            </div>
+          </label>
+        </div>
+
+        <!-- Поля для САМОВЫВОЗА (скрыты по умолчанию) -->
+        <div id="pickup-fields" class="hidden space-y-3 rounded-2xl bg-stone-800/50 p-4 sm:p-5 border border-stone-800">
+          <div class="text-xs font-bold uppercase tracking-wider text-stone-400">Выберите точку самовывоза в Бишкеке:</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label class="pickup-option cursor-pointer rounded-2xl border-2 border-amber-500 bg-amber-500/10 p-4 transition">
+              <div class="flex items-start gap-3">
+                <input type="radio" name="pickup_point" value="ул. Турусбекова, 100/2" checked class="mt-1 h-4 w-4 accent-amber-500" />
+                <div>
+                  <div class="text-sm font-extrabold text-white">Филиал №1 — Центр</div>
+                  <div class="mt-0.5 text-sm font-semibold text-amber-400">ул. Турусбекова, 100/2</div>
+                  <div class="mt-1 text-xs text-stone-400">Готовность за 15–20 минут • 12:00 – 00:00</div>
+                </div>
+              </div>
+            </label>
+
+            <label class="pickup-option cursor-pointer rounded-2xl border border-stone-700 bg-stone-900 p-4 hover:border-stone-500 transition">
+              <div class="flex items-start gap-3">
+                <input type="radio" name="pickup_point" value="мкр. Кок-Жар, ул. Кок-Жайык, 120а" class="mt-1 h-4 w-4 accent-amber-500" />
+                <div>
+                  <div class="text-sm font-extrabold text-white">Филиал №2 — Кок-Жар</div>
+                  <div class="mt-0.5 text-sm font-semibold text-amber-400">мкр. Кок-Жар, ул. Кок-Жайык, 120а</div>
+                  <div class="mt-1 text-xs text-stone-400">Готовность за 15–20 минут • 12:00 – 00:00</div>
+                </div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Шаг 2: Контакты и оплата -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="customer-name" class="block text-xs font-bold uppercase tracking-wider text-stone-400 mb-1.5">Ваше имя *</label>
+            <input type="text" id="customer-name" required placeholder="Например: Азамат" class="w-full rounded-xl border border-stone-700 bg-stone-950 px-4 py-3 text-sm text-white placeholder-stone-500 focus:border-amber-500 focus:outline-none" />
+          </div>
+          <div>
+            <label for="customer-phone" class="block text-xs font-bold uppercase tracking-wider text-stone-400 mb-1.5">Номер телефона (WhatsApp) *</label>
+            <input type="tel" id="customer-phone" required value="+996 " placeholder="+996 700 123 456" class="w-full rounded-xl border border-stone-700 bg-stone-950 px-4 py-3 text-sm font-semibold text-white placeholder-stone-500 focus:border-amber-500 focus:outline-none" />
+          </div>
+        </div>
+
+        <!-- Способ оплаты -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-stone-400 mb-2">Способ оплаты</label>
+          <div class="grid grid-cols-3 gap-2.5">
+            <label class="payment-label cursor-pointer rounded-xl border-2 border-amber-500 bg-amber-500/10 p-3 text-center transition">
+              <input type="radio" name="payment_method" value="Перевод МБанк" checked class="sr-only" />
+              <div class="text-xs sm:text-sm font-extrabold text-white">📱 МБанк</div>
+            </label>
+            <label class="payment-label cursor-pointer rounded-xl border border-stone-700 bg-stone-950 p-3 text-center hover:border-stone-500 transition">
+              <input type="radio" name="payment_method" value="О!Деньги / QR" class="sr-only" />
+              <div class="text-xs sm:text-sm font-extrabold text-stone-300">💳 О!Деньги</div>
+            </label>
+            <label class="payment-label cursor-pointer rounded-xl border border-stone-700 bg-stone-950 p-3 text-center hover:border-stone-500 transition">
+              <input type="radio" name="payment_method" value="Наличные при получении" class="sr-only" />
+              <div class="text-xs sm:text-sm font-extrabold text-stone-300">💵 Наличные</div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Итоговая сводка и кнопка отправки -->
+        <div class="rounded-2xl border border-amber-500/30 bg-stone-950 p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-sm text-stone-300 pb-3 border-b border-stone-800">
+            <div>
+              <span class="font-bold text-white">Комбо KOKORO</span> × <span id="summary-qty" class="font-bold text-amber-400">1</span>
+              <div id="summary-sauce" class="text-xs text-stone-400 mt-0.5">Фирменный микс (Чесночный + Сырный + Барбекю)</div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" id="form-qty-minus" class="h-8 w-8 rounded-lg bg-stone-800 font-bold text-white hover:bg-stone-700">−</button>
+              <span id="form-qty-val" class="w-5 text-center text-sm font-bold">1</span>
+              <button type="button" id="form-qty-plus" class="h-8 w-8 rounded-lg bg-stone-800 font-bold text-white hover:bg-stone-700">+</button>
+            </div>
+          </div>
+
+          <div id="door-fee-row" class="hidden flex items-center justify-between text-xs text-stone-400 pt-2.5">
+            <span>Подъём до двери квартиры</span>
+            <span class="font-semibold text-white">+50 сом</span>
+          </div>
+
+          <div class="mt-3 flex items-center justify-between">
+            <div>
+              <div class="text-xs text-stone-400">Итого к оплате за заказ:</div>
+              <div id="delivery-note-text" class="text-[11px] text-stone-500">+ доставка курьеру по тарифу</div>
+            </div>
+            <div id="total-price-display" class="text-2xl sm:text-3xl font-black text-amber-400">1 400 сом</div>
+          </div>
+
+          <button type="submit" class="mt-4 w-full rounded-2xl bg-gradient-to-r from-amber-400 via-orange-500 to-red-600 py-4 px-6 text-base sm:text-lg font-black text-stone-950 shadow-xl shadow-orange-600/25 hover:brightness-110 active:scale-[0.99] transition">
+            Оформить заказ сейчас
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </section>
+
+  <!-- Секция 3: Адреса самовывоза и график работы в Бишкеке -->
+  <section id="pickup-section" class="py-12 sm:py-16 border-t border-stone-800/80">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="rounded-full bg-amber-500/15 px-3 py-1 text-xs font-bold text-amber-400">САМОВЫВОЗ БЕЗ ОЧЕРЕДИ</span>
+          <h2 class="mt-2 text-2xl sm:text-4xl font-black text-white">Адреса точек в Бишкеке</h2>
+        </div>
+        <div class="inline-flex items-center gap-2 rounded-2xl border border-stone-800 bg-stone-900 px-4 py-2.5 text-sm font-semibold text-stone-200">
+          <span class="h-2.5 w-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          Ежедневно: <strong class="text-white">12:00 – 00:00</strong>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Карточка 1: Турусбекова -->
+        <div class="rounded-3xl border border-stone-800 bg-stone-900 p-6 flex flex-col justify-between hover:border-amber-500/40 transition">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded-xl bg-amber-500/15 px-3 py-1 text-xs font-bold text-amber-400">Точка №1 • Центр</span>
+              <span class="text-xs font-medium text-emerald-400">Открыто до 00:00</span>
+            </div>
+            <h3 class="mt-4 text-xl sm:text-2xl font-black text-white">ул. Турусбекова, 100/2</h3>
+            <p class="mt-1.5 text-sm text-stone-400">Удобный подъезд со стороны центра. Заказ собираем горячим к вашему приезду за 15–20 минут.</p>
+            
+            <!-- Схематичная мини-карта точки -->
+            <div class="mt-4 rounded-2xl bg-stone-950 border border-stone-800 p-4 flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-500/20 text-lg">📍</div>
+                <div>
+                  <div class="text-xs font-bold text-white">Первомайский район</div>
+                  <div class="text-xs text-stone-400">Ориентир: ул. Турусбекова / Жумабека</div>
+                </div>
+              </div>
+              <a href="https://2gis.kg/bishkek/search/%D0%A2%D1%83%D1%80%D1%83%D1%81%D0%B1%D0%B5%D0%BA%D0%BE%D0%B2%D0%B0%20100%2F2" target="_blank" rel="noopener noreferrer" class="rounded-xl bg-stone-800 px-3 py-2 text-xs font-bold text-amber-400 hover:bg-stone-700 transition">
+                2ГИС ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="mt-5 grid grid-cols-2 gap-3">
+            <button type="button" onclick="selectPickupPoint('ул. Турусбекова, 100/2')" class="rounded-xl bg-amber-500 px-4 py-3 text-xs sm:text-sm font-extrabold text-stone-950 hover:bg-amber-400 transition">
+              Забрать отсюда
+            </button>
+            <a href="https://2gis.kg/bishkek/search/%D0%A2%D1%83%D1%80%D1%83%D1%81%D0%B1%D0%B5%D0%BA%D0%BE%D0%B2%D0%B0%20100%2F2" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center rounded-xl border border-stone-700 bg-stone-800/80 px-4 py-3 text-xs sm:text-sm font-bold text-white hover:border-stone-500 transition">
+              Маршрут на карте
+            </a>
+          </div>
+        </div>
+
+        <!-- Карточка 2: Кок-Жар -->
+        <div class="rounded-3xl border border-stone-800 bg-stone-900 p-6 flex flex-col justify-between hover:border-amber-500/40 transition">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded-xl bg-orange-500/15 px-3 py-1 text-xs font-bold text-orange-400">Точка №2 • Кок-Жар</span>
+              <span class="text-xs font-medium text-emerald-400">Открыто до 00:00</span>
+            </div>
+            <h3 class="mt-4 text-xl sm:text-2xl font-black text-white">мкр. Кок-Жар, ул. Кок-Жайык, 120а</h3>
+            <p class="mt-1.5 text-sm text-stone-400">Быстрый самовывоз для жителей Кок-Жара, Тунгуча и южных микрорайонов без пробок.</p>
+            
+            <!-- Схематичная мини-карта точки -->
+            <div class="mt-4 rounded-2xl bg-stone-950 border border-stone-800 p-4 flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-500/20 text-lg">📍</div>
+                <div>
+                  <div class="text-xs font-bold text-white">мкр. Кок-Жар</div>
+                  <div class="text-xs text-stone-400">ул. Кок-Жайык, 120а</div>
+                </div>
+              </div>
+              <a href="https://2gis.kg/bishkek/search/%D0%9A%D0%BE%D0%BA-%D0%96%D0%B0%D0%B9%D1%8B%D0%BA%20120%D0%B0" target="_blank" rel="noopener noreferrer" class="rounded-xl bg-stone-800 px-3 py-2 text-xs font-bold text-amber-400 hover:bg-stone-700 transition">
+                2ГИС ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="mt-5 grid grid-cols-2 gap-3">
+            <button type="button" onclick="selectPickupPoint('мкр. Кок-Жар, ул. Кок-Жайык, 120а')" class="rounded-xl bg-amber-500 px-4 py-3 text-xs sm:text-sm font-extrabold text-stone-950 hover:bg-amber-400 transition">
+              Забрать отсюда
+            </button>
+            <a href="https://2gis.kg/bishkek/search/%D0%9A%D0%BE%D0%BA-%D0%96%D0%B0%D0%B9%D1%8B%D0%BA%20120%D0%B0" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center rounded-xl border border-stone-700 bg-stone-800/80 px-4 py-3 text-xs sm:text-sm font-bold text-white hover:border-stone-500 transition">
+              Маршрут на карте
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Секция 4: Поддержка 12:00 – 00:00 -->
+  <section id="support-section" class="py-12 sm:py-16 border-t border-stone-800/80 bg-stone-950/60">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- Левая часть: Прямые контакты -->
+        <div class="lg:col-span-5 space-y-5">
+          <span class="rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-bold text-emerald-400">ПОДДЕРЖКА НА СВЯЗИ</span>
+          <h2 class="text-2xl sm:text-4xl font-black text-white">Есть вопрос по заказу? Ответим за 2 минуты</h2>
+          <p class="text-sm sm:text-base text-stone-400 leading-relaxed">
+            Операторы KOKORO в Бишкеке принимают звонки и сообщения ежедневно с <strong class="text-white">12:00 до 00:00</strong>. Поможем уточнить время курьера или оформить большой заказ на мероприятие.
+          </p>
+
+          <div class="space-y-3 pt-2">
+            <a href="https://wa.me/996707581771?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D1%82%D0%BE%D1%87%D0%BD%D0%B8%D1%82%D1%8C%20%D0%BF%D0%BE%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D1%83%20%D0%BA%D0%BE%D0%BC%D0%B1%D0%BE%20KOKORO" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between rounded-2xl bg-emerald-600 px-5 py-4 text-white font-bold shadow-lg shadow-emerald-600/20 hover:bg-emerald-500 transition">
+              <div class="flex items-center gap-3">
+                <span class="text-2xl">💬</span>
+                <div>
+                  <div class="text-sm sm:text-base font-extrabold">Написать в WhatsApp</div>
+                  <div class="text-xs text-emerald-100">+996 707 581 771 • Онлайн</div>
+                </div>
+              </div>
+              <span>→</span>
+            </a>
+
+            <a href="tel:+996707581771" class="flex items-center justify-between rounded-2xl border border-stone-700 bg-stone-900 px-5 py-4 text-white font-bold hover:border-amber-500/50 transition">
+              <div class="flex items-center gap-3">
+                <span class="text-2xl">📞</span>
+                <div>
+                  <div class="text-sm sm:text-base font-extrabold">Позвонить оператору</div>
+                  <div class="text-xs text-stone-400">+996 707 581 771</div>
+                </div>
+              </div>
+              <span class="text-amber-400">Вызов</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Правая часть: Интерактивный виджет чата поддержки на странице -->
+        <div class="lg:col-span-7">
+          <div class="rounded-3xl border border-stone-800 bg-stone-900 overflow-hidden shadow-xl">
+            <div class="flex items-center justify-between border-b border-stone-800 bg-stone-800/60 px-5 py-3.5">
+              <div class="flex items-center gap-2.5">
+                <span class="flex h-8 w-8 items-center justify-center rounded-full bg-amber-500 text-sm font-black text-stone-950">K</span>
+                <div>
+                  <div class="text-sm font-bold text-white">Чат поддержки KOKORO</div>
+                  <div class="text-[11px] text-emerald-400">● Мгновенные ответы на частые вопросы</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Окно сообщений -->
+            <div id="support-chat-box" class="h-64 overflow-y-auto p-5 space-y-3 bg-stone-950/50">
+              <div class="flex items-start gap-2.5 max-w-[85%]">
+                <div class="rounded-2xl rounded-tl-none bg-stone-800 px-4 py-3 text-sm text-stone-200">
+                  Салам! 👋 Чем помочь? Нажмите на любой быстрый вопрос ниже или напишите свой — подскажем по доставке, соусам и самовывозу.
+                </div>
+              </div>
+            </div>
+
+            <!-- Быстрые кнопки вопросов -->
+            <div class="border-t border-stone-800 bg-stone-900 px-4 py-3">
+              <div class="text-[11px] font-semibold text-stone-400 mb-2">Быстрые вопросы:</div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="askSupportBot('Сколько едет доставка по Бишкеку?')" class="rounded-xl border border-stone-700 bg-stone-800 px-3 py-1.5 text-xs font-medium text-stone-200 hover:border-amber-500 hover:text-amber-400 transition">
+                  ⏱️ Сколько едет доставка?
+                </button>
+                <button type="button" onclick="askSupportBot('У вас вся продукция халяль?')" class="rounded-xl border border-stone-700 bg-stone-800 px-3 py-1.5 text-xs font-medium text-stone-200 hover:border-amber-500 hover:text-amber-400 transition">
+                  ✅ Продукция халяль?
+                </button>
+                <button type="button" onclick="askSupportBot('Можно ли выбрать разные соусы?')" class="rounded-xl border border-stone-700 bg-stone-800 px-3 py-1.5 text-xs font-medium text-stone-200 hover:border-amber-500 hover:text-amber-400 transition">
+                  🥣 Можно ли изменить соусы?
+                </button>
+                <button type="button" onclick="askSupportBot('Сколько стоит доставка и подъём?')" class="rounded-xl border border-stone-700 bg-stone-800 px-3 py-1.5 text-xs font-medium text-stone-200 hover:border-amber-500 hover:text-amber-400 transition">
+                  🛵 Сколько стоит доставка?
+                </button>
+              </div>
+            </div>
+
+            <!-- Ввод своего сообщения -->
+            <form id="support-chat-form" class="flex items-center gap-2 border-t border-stone-800 p-3 bg-stone-900">
+              <input type="text" id="support-input" placeholder="Напишите ваш вопрос..." class="flex-1 rounded-xl border border-stone-700 bg-stone-950 px-3.5 py-2.5 text-sm text-white placeholder-stone-500 focus:border-amber-500 focus:outline-none" />
+              <button type="submit" class="rounded-xl bg-amber-500 px-4 py-2.5 text-sm font-bold text-stone-950 hover:bg-amber-400 transition">
+                Отправить
+              </button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Секция 5: Отзывы клиентов + Форма добавления отзыва -->
+  <section id="reviews-section" class="py-12 sm:py-16 border-t border-stone-800/80">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="rounded-full bg-amber-500/15 px-3 py-1 text-xs font-bold text-amber-400">ЧЕСТНЫЕ ВПЕЧАТЛЕНИЯ</span>
+          <h2 class="mt-2 text-2xl sm:text-4xl font-black text-white">Отзывы гостей из Бишкека</h2>
+        </div>
+        <div class="flex items-center gap-3 rounded-2xl border border-stone-800 bg-stone-900 px-4 py-3">
+          <div class="text-3xl font-black text-amber-400" id="avg-rating-value">4.9</div>
+          <div>
+            <div class="text-sm text-amber-400 tracking-wider">★★★★★</div>
+            <div class="text-xs text-stone-400">на основе <span id="reviews-count-text">4</span> отзывов</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Список отзывов -->
+        <div id="reviews-list" class="lg:col-span-7 space-y-4">
+          <!-- Отзывы рендерятся через JS -->
+        </div>
+
+        <!-- Форма "Оставить отзыв" -->
+        <div class="lg:col-span-5">
+          <form id="review-form" class="rounded-3xl border border-stone-800 bg-stone-900 p-6 space-y-4 sticky top-24">
+            <h3 class="text-xl font-black text-white">Оставить свой отзыв</h3>
+            <p class="text-xs text-stone-400">Уже пробовали наше ведро с крылышками? Поделитесь впечатлением — отзыв сразу появится на странице.</p>
+
+            <!-- Интерактивные звёзды -->
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-stone-400 mb-1.5">Ваша оценка</label>
+              <div class="flex items-center gap-1.5" id="star-rating-picker">
+                <button type="button" data-star="1" class="star-btn text-2xl text-amber-400 hover:scale-110 transition">★</button>
+                <button type="button" data-star="2" class="star-btn text-2xl text-amber-400 hover:scale-110 transition">★</button>
+                <button type="button" data-star="3" class="star-btn text-2xl text-amber-400 hover:scale-110 transition">★</button>
+                <button type="button" data-star="4" class="star-btn text-2xl text-amber-400 hover:scale-110 transition">★</button>
+                <button type="button" data-star="5" class="star-btn text-2xl text-amber-400 hover:scale-110 transition">★</button>
+                <span id="selected-star-label" class="ml-2 text-xs font-bold text-stone-300">5 из 5</span>
+              </div>
+            </div>
+
+            <div>
+              <label for="reviewer-name" class="block text-xs font-bold uppercase tracking-wider text-stone-400 mb-1.5">Ваше имя *</label>
+              <input type="text" id="reviewer-name" required placeholder="Например: Айгерим" class="w-full rounded-xl border border-stone-700 bg-stone-950 px-4 py-2.5 text-sm text-white placeholder-stone-500 focus:border-amber-500 focus:outline-none" />
+            </div>
+
+            <div>
+              <label for="reviewer-text" class="block text-xs font-bold uppercase tracking-wider text-stone-400 mb-1.5">Ваш отзыв *</label>
+              <textarea id="reviewer-text" rows="3" required placeholder="Напишите, как вам крылышки, картофель и скорость доставки..." class="w-full rounded-xl border border-stone-700 bg-stone-950 px-4 py-2.5 text-sm text-white placeholder-stone-500 focus:border-amber-500 focus:outline-none"></textarea>
+            </div>
+
+            <button type="submit" class="w-full rounded-xl bg-amber-500 py-3.5 px-5 text-sm font-extrabold text-stone-950 hover:bg-amber-400 active:scale-[0.99] transition">
+              Опубликовать отзыв
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Подвал -->
+  <footer class="border-t border-stone-800 bg-stone-950 py-8 text-center sm:text-left">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <div class="text-lg font-black text-white">KOKORO <span class="text-amber-400">Бишкек</span></div>
+        <p class="text-xs text-stone-400 mt-1">Доставка и самовывоз фирменного комбо с крылышками • Ежедневно 12:00 – 00:00</p>
+      </div>
+      <div class="text-xs text-stone-500">
+        ул. Турусбекова, 100/2 • мкр. Кок-Жар, ул. Кок-Жайык, 120а • Тел: +996 707 581 771
+      </div>
+    </div>
+  </footer>
+
+  <!-- Плавающая нижняя панель быстрого заказа для смартфонов -->
+  <div class="fixed bottom-0 inset-x-0 z-40 md:hidden border-t border-stone-800 glass-panel px-4 py-3">
+    <div class="flex items-center justify-between gap-3">
+      <div>
+        <div class="text-[11px] font-semibold text-stone-400">Комбо KOKORO (<span id="mobile-bar-qty">1</span> шт.)</div>
+        <div id="mobile-bar-price" class="text-lg font-black text-amber-400">1 400 сом</div>
+      </div>
+      <a href="#order-section" class="rounded-xl bg-gradient-to-r from-amber-400 to-orange-600 px-5 py-3 text-sm font-black text-stone-950 shadow-lg shadow-orange-600/30 active:scale-95 transition">
+        Заказать сейчас
+      </a>
+    </div>
+  </div>
+
+  <!-- Модальное окно подтверждения заказа + отправка в WhatsApp -->
+  <div id="order-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="w-full max-w-md rounded-3xl border border-amber-500/40 bg-stone-900 p-6 shadow-2xl space-y-5">
+      <div class="flex items-center justify-between">
+        <span class="rounded-full bg-emerald-500/20 px-3 py-1 text-xs font-extrabold text-emerald-400">✓ ЗАКАЗ СФОРМИРОВАН</span>
+        <button type="button" id="close-modal-btn" class="rounded-lg bg-stone-800 px-2.5 py-1 text-sm font-bold text-stone-400 hover:text-white">✕</button>
+      </div>
+
+      <div>
+        <h3 class="text-2xl font-black text-white">Заказ <span id="modal-order-number" class="text-amber-400">#KK-104</span></h3>
+        <p class="mt-1 text-xs text-stone-400">Нажмите кнопку ниже, чтобы отправить детали в WhatsApp оператора — мы сразу начнём готовить ваше горячее ведро!</p>
+      </div>
+
+      <div id="modal-order-summary" class="rounded-2xl bg-stone-950 border border-stone-800 p-4 text-xs sm:text-sm text-stone-300 space-y-1.5 leading-relaxed">
+        <!-- Заполняется из JS -->
+      </div>
+
+      <div class="space-y-2.5">
+        <a id="whatsapp-send-link" href="#" target="_blank" rel="noopener noreferrer" class="flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-600 py-3.5 px-5 text-sm sm:text-base font-extrabold text-white shadow-lg shadow-emerald-600/25 hover:bg-emerald-500 transition">
+          <span>💬 Отправить заказ в WhatsApp</span>
+        </a>
+        <button type="button" id="copy-order-btn" class="w-full rounded-xl border border-stone-700 bg-stone-800 py-2.5 text-xs font-bold text-stone-300 hover:text-white transition">
+          Скопировать текст заказа
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- Состояние приложения ---
+    const UNIT_PRICE = 1400;
+    const DOOR_FEE = 50;
+    const WHATSAPP_NUMBER = '996707581771';
+
+    const state = {
+      qty: 1,
+      sauce: 'Фирменный микс (Чесночный + Сырный + Барбекю)',
+      deliveryType: 'delivery', // 'delivery' | 'pickup'
+      doorDelivery: false,
+      pickupPoint: 'ул. Турусбекова, 100/2',
+      selectedRating: 5,
+      lastOrderText: ''
+    };
+
+    // --- Уведомления (Toast) ---
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const msgEl = document.getElementById('toast-message');
+      msgEl.textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3500);
+    }
+
+    // --- Форматирование цены ---
+    function formatSom(num) {
+      return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' сом';
+    }
+
+    // --- Пересчёт итоговой суммы и синхронизация интерфейса ---
+    function updatePricingUI() {
+      const baseTotal = state.qty * UNIT_PRICE;
+      const extraFee = (state.deliveryType === 'delivery' && state.doorDelivery) ? DOOR_FEE : 0;
+      const finalTotal = baseTotal + extraFee;
+
+      document.getElementById('hero-qty-display').textContent = state.qty;
+      document.getElementById('hero-total-btn').textContent = formatSom(baseTotal);
+      document.getElementById('summary-qty').textContent = state.qty;
+      document.getElementById('form-qty-val').textContent = state.qty;
+      document.getElementById('summary-sauce').textContent = state.sauce;
+      document.getElementById('total-price-display').textContent = formatSom(finalTotal);
+      document.getElementById('mobile-bar-qty').textContent = state.qty;
+      document.getElementById('mobile-bar-price').textContent = formatSom(finalTotal);
+
+      const doorRow = document.getElementById('door-fee-row');
+      if (extraFee > 0) {
+        doorRow.classList.remove('hidden');
+      } else {
+        doorRow.classList.add('hidden');
+      }
+    }
+
+    // --- Управление количеством комбо (+ / -) ---
+    function changeQty(delta) {
+      state.qty = Math.max(1, Math.min(20, state.qty + delta));
+      updatePricingUI();
+    }
+
+    document.getElementById('hero-qty-minus').addEventListener('click', () => changeQty(-1));
+    document.getElementById('hero-qty-plus').addEventListener('click', () => changeQty(1));
+    document.getElementById('form-qty-minus').addEventListener('click', () => changeQty(-1));
+    document.getElementById('form-qty-plus').addEventListener('click', () => changeQty(1));
+
+    // --- Выбор соусов ---
+    document.querySelectorAll('.sauce-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.sauce-btn').forEach(b => {
+          b.classList.remove('border-2', 'border-amber-500', 'bg-amber-500/15');
+          b.classList.add('border', 'border-stone-700', 'bg-stone-800/70');
+        });
+        btn.classList.remove('border', 'border-stone-700', 'bg-stone-800/70');
+        btn.classList.add('border-2', 'border-amber-500', 'bg-amber-500/15');
+        state.sauce = btn.dataset.sauce;
+        updatePricingUI();
+      });
+    });
+
+    // --- Переключение Доставка / Самовывоз ---
+    const tabDelivery = document.getElementById('tab-delivery');
+    const tabPickup = document.getElementById('tab-pickup');
+    const deliveryFields = document.getElementById('delivery-fields');
+    const pickupFields = document.getElementById('pickup-fields');
+    const deliveryNoteText = document.getElementById('delivery-note-text');
+
+    function setDeliveryMode(mode) {
+      state.deliveryType = mode;
+      if (mode === 'delivery') {
+        tabDelivery.className = 'flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 py-3.5 px-3 text-sm sm:text-base font-extrabold text-stone-950 shadow transition';
+        tabPickup.className = 'flex items-center justify-center gap-2 rounded-xl py-3.5 px-3 text-sm sm:text-base font-bold text-stone-300 hover:text-white transition';
+        deliveryFields.classList.remove('hidden');
+        pickupFields.classList.add('hidden');
+        deliveryNoteText.textContent = '+ доставка курьеру по тарифу';
+      } else {
+        tabPickup.className = 'flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 py-3.5 px-3 text-sm sm:text-base font-extrabold text-stone-950 shadow transition';
+        tabDelivery.className = 'flex items-center justify-center gap-2 rounded-xl py-3.5 px-3 text-sm sm:text-base font-bold text-stone-300 hover:text-white transition';
+        pickupFields.classList.remove('hidden');
+        deliveryFields.classList.add('hidden');
+        deliveryNoteText.textContent = 'Самовывоз бесплатно (0 сом)';
+      }
+      updatePricingUI();
+    }
+
+    tabDelivery.addEventListener('click', () => setDeliveryMode('delivery'));
+    tabPickup.addEventListener('click', () => setDeliveryMode('pickup'));
+
+    // Чекбокс подъёма до двери
+    document.getElementById('door-delivery-checkbox').addEventListener('change', (e) => {
+      state.doorDelivery = e.target.checked;
+      updatePricingUI();
+    });
+
+    // Выбор точки самовывоза в форме и из карточек адресов
+    function syncPickupRadioVisuals() {
+      document.querySelectorAll('input[name="pickup_point"]').forEach(radio => {
+        const card = radio.closest('.pickup-option');
+        if (radio.checked) {
+          state.pickupPoint = radio.value;
+          card.classList.remove('border', 'border-stone-700', 'bg-stone-900');
+          card.classList.add('border-2', 'border-amber-500', 'bg-amber-500/10');
+        } else {
+          card.classList.remove('border-2', 'border-amber-500', 'bg-amber-500/10');
+          card.classList.add('border', 'border-stone-700', 'bg-stone-900');
+        }
+      });
+    }
+
+    document.querySelectorAll('input[name="pickup_point"]').forEach(radio => {
+      radio.addEventListener('change', syncPickupRadioVisuals);
+    });
+
+    // Кнопка "Забрать отсюда" из блока адресов самовывоза
+    window.selectPickupPoint = function(address) {
+      setDeliveryMode('pickup');
+      document.querySelectorAll('input[name="pickup_point"]').forEach(radio => {
+        radio.checked = (radio.value === address);
+      });
+      syncPickupRadioVisuals();
+      document.getElementById('order-section').scrollIntoView({ behavior: 'smooth' });
+      showToast('Выбран самовывоз: ' + address);
+    };
+
+    // Визуал выбора способа оплаты
+    document.querySelectorAll('input[name="payment_method"]').forEach(radio => {
+      radio.addEventListener('change', () => {
+        document.querySelectorAll('.payment-label').forEach(lbl => {
+          lbl.classList.remove('border-2', 'border-amber-500', 'bg-amber-500/10');
+          lbl.classList.add('border', 'border-stone-700', 'bg-stone-950');
+          lbl.querySelector('div').classList.remove('text-white');
+          lbl.querySelector('div').classList.add('text-stone-300');
+        });
+        const activeLbl = radio.closest('.payment-label');
+        activeLbl.classList.remove('border', 'border-stone-700', 'bg-stone-950');
+        activeLbl.classList.add('border-2', 'border-amber-500', 'bg-amber-500/10');
+        activeLbl.querySelector('div').classList.remove('text-stone-300');
+        activeLbl.querySelector('div').classList.add('text-white');
+      });
+    });
+
+    // --- Обработка отправки заказа ---
+    document.getElementById('order-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById('customer-name').value.trim();
+      const phone = document.getElementById('customer-phone').value.trim();
+      const address = document.getElementById('delivery-address').value.trim();
+      const district = document.getElementById('delivery-district').value;
+      const payment = document.querySelector('input[name="payment_method"]:checked').value;
+
+      if (!name || phone.length < 9) {
+        showToast('Пожалуйста, укажите имя и корректный номер телефона');
+        return;
+      }
+
+      if (state.deliveryType === 'delivery' && !address) {
+        showToast('Укажите улицу и номер дома для доставки по Бишкеку');
+        document.getElementById('delivery-address').focus();
+        return;
+      }
+
+      const orderId = 'KK-' + Math.floor(100 + Math.random() * 900);
+      const baseTotal = state.qty * UNIT_PRICE;
+      const extraFee = (state.deliveryType === 'delivery' && state.doorDelivery) ? DOOR_FEE : 0;
+      const finalTotal = baseTotal + extraFee;
+
+      const receiveDetails = state.deliveryType === 'delivery'
+        ? `Доставка по Бишкеку (${district}, ${address})${state.doorDelivery ? ' + Подъём до двери (+50 сом)' : ''}`
+        : `Самовывоз: ${state.pickupPoint}`;
+
+      const orderText = [
+        `🍗 Новый заказ KOKORO #${orderId}`,
+        `• Позиция: Комбо (25 крылышек + 1 кг картофеля + 3 соуса + Cola 1 л) × ${state.qty} шт.`,
+        `• Соусы: ${state.sauce}`,
+        `• Получение: ${receiveDetails}`,
+        `• Имя: ${name}`,
+        `• Телефон: ${phone}`,
+        `• Оплата: ${payment}`,
+        `• Итого за заказ: ${formatSom(finalTotal)}${state.deliveryType === 'delivery' ? ' (+ доставка курьеру)' : ''}`
+      ].join('\n');
+
+      state.lastOrderText = orderText;
+
+      document.getElementById('modal-order-number').textContent = '#' + orderId;
+      document.getElementById('modal-order-summary').innerHTML = `
+        <div><strong class="text-white">Состав:</strong> Комбо KOKORO × ${state.qty} шт.</div>
+        <div><strong class="text-white">Соусы:</strong> ${state.sauce}</div>
+        <div><strong class="text-white">Получение:</strong> ${receiveDetails}</div>
+        <div><strong class="text-white">Клиент:</strong> ${name} (${phone})</div>
+        <div><strong class="text-white">Оплата:</strong> ${payment}</div>
+        <div class="pt-2 border-t border-stone-800 text-base font-black text-amber-400">Итого: ${formatSom(finalTotal)}</div>
+      `;
+
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(orderText)}`;
+      document.getElementById('whatsapp-send-link').href = waUrl;
+
+      const modal = document.getElementById('order-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    });
+
+    document.getElementById('close-modal-btn').addEventListener('click', () => {
+      const modal = document.getElementById('order-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    });
+
+    // Копирование текста заказа (через fallback execCommand для iFrame совместимости)
+    document.getElementById('copy-order-btn').addEventListener('click', () => {
+      const tempArea = document.createElement('textarea');
+      tempArea.value = state.lastOrderText;
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Текст заказа скопирован!');
+      } catch (err) {
+        showToast('Не удалось скопировать текст');
+      }
+      document.body.removeChild(tempArea);
+    });
+
+    // --- Интерактивный виджет поддержки ---
+    const chatBox = document.getElementById('support-chat-box');
+
+    function getBotReply(question) {
+      const q = question.toLowerCase();
+      if (q.includes('доставк') || q.includes('едет') || q.includes('время') || q.includes('сколько')) {
+        return 'По Бишкеку обычно доставляем за 35–55 минут в зависимости от пробок. Самовывоз с Турусбекова 100/2 и Кок-Жайык 120а готов через 15–20 минут! 🚀';
+      }
+      if (q.includes('халяль') || q.includes('halal')) {
+        return 'Да, вся курица и ингредиенты в KOKORO на 100% халяль. Готовим свежими партиями прямо под заказ ✅';
+      }
+      if (q.includes('соус')) {
+        return 'В каждое комбо входит 3 больших фирменных соуса на выбор (Чесночный, Сырный, BBQ, Острый чили, Кисло-сладкий). Можете выбрать набор при заказе или написать пожелание в WhatsApp 🥣';
+      }
+      if (q.includes('подъём') || q.includes('подъем') || q.includes('стоит') || q.includes('цена')) {
+        return 'Само комбо стоит 1 400 сом. Доставка оплачивается курьеру по тарифу такси/курьерской службы при получении, подъём до двери квартиры — +50 сом.';
+      }
+      return 'Спасибо за вопрос! Оператор на связи с 12:00 до 00:00 — для моментального ответа напишите нам в WhatsApp по кнопке слева (+996 707 581 771) 💬';
+    }
+
+    function appendChatMessage(text, isUser = false) {
+      const wrapper = document.createElement('div');
+      wrapper.className = isUser ? 'flex justify-end' : 'flex items-start gap-2.5 max-w-[85%]';
+      wrapper.innerHTML = isUser
+        ? `<div class="rounded-2xl rounded-tr-none bg-amber-500 px-4 py-2.5 text-sm font-semibold text-stone-950">${text}</div>`
+        : `<div class="rounded-2xl rounded-tl-none bg-stone-800 px-4 py-3 text-sm text-stone-200">${text}</div>`;
+      chatBox.appendChild(wrapper);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    window.askSupportBot = function(question) {
+      appendChatMessage(question, true);
+      setTimeout(() => {
+        appendChatMessage(getBotReply(question), false);
+      }, 350);
+    };
+
+    document.getElementById('support-chat-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('support-input');
+      const val = input.value.trim();
+      if (!val) return;
+      input.value = '';
+      askSupportBot(val);
+    });
+
+    // --- Раздел отзывов (с сохранением в localStorage) ---
+    const defaultReviews = [
+      {
+        name: 'Бекзат Т.',
+        rating: 5,
+        date: 'Вчера, 21:15',
+        text: 'Заказывали ведро на компанию в 7 мкр. Приехало всё горячее, корочка реально хрустит даже после доставки! 25 крылышек и килограмм картошки — объелись вчетвером.'
+      },
+      {
+        name: 'Алина К.',
+        rating: 5,
+        date: '3 дня назад',
+        text: 'Очень удобно, что не нужно листать огромное меню — сразу заказала комбо и забрала самовывозом с Турусбекова. Сырный и чесночный соусы топ!'
+      },
+      {
+        name: 'Эрлан М.',
+        rating: 5,
+        date: '5 дней назад',
+        text: 'Берём уже третий раз на вечер под футбол. Отличная цена 1400 сом за такой объём, плюс кола в комплекте. Рекомендую!'
+      },
+      {
+        name: 'Нургуль С.',
+        rating: 4,
+        date: 'Неделю назад',
+        text: 'Вкусные крылышки и свежий картофель по-деревенски. В пятницу вечером доставка заняла около 50 минут, но предупредили заранее.'
+      }
+    ];
+
+    function loadReviews() {
+      try {
+        const saved = localStorage.getItem('kokoro_bishkek_reviews');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) {}
+      return defaultReviews;
+    }
+
+    function saveReviews(list) {
+      try {
+        localStorage.setItem('kokoro_bishkek_reviews', JSON.stringify(list));
+      } catch (e) {}
+    }
+
+    function renderReviews() {
+      const reviews = loadReviews();
+      const listEl = document.getElementById('reviews-list');
+      listEl.innerHTML = '';
+
+      let sum = 0;
+      reviews.forEach(item => {
+        sum += Number(item.rating) || 5;
+        const stars = '★'.repeat(item.rating) + '☆'.repeat(5 - item.rating);
+        const card = document.createElement('div');
+        card.className = 'rounded-2xl border border-stone-800 bg-stone-900 p-5 space-y-2';
+        card.innerHTML = `
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <div class="flex h-9 w-9 items-center justify-center rounded-full bg-amber-500/20 text-sm font-black text-amber-400">
+                ${item.name.charAt(0).toUpperCase()}
+              </div>
+              <div>
+                <div class="text-sm font-bold text-white">${item.name}</div>
+                <div class="text-[11px] text-stone-500">${item.date}</div>
+              </div>
+            </div>
+            <div class="text-sm font-bold text-amber-400 tracking-wider">${stars}</div>
+          </div>
+          <p class="text-sm text-stone-300 leading-relaxed pt-1">${item.text}</p>
+        `;
+        listEl.appendChild(card);
+      });
+
+      const avg = (sum / reviews.length).toFixed(1);
+      document.getElementById('avg-rating-value').textContent = avg;
+      document.getElementById('nav-rating-badge').textContent = avg + ' ★';
+      document.getElementById('reviews-count-text').textContent = reviews.length;
+    }
+
+    // Выбор звёзд в форме отзыва
+    document.querySelectorAll('.star-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const val = Number(btn.dataset.star);
+        state.selectedRating = val;
+        document.getElementById('selected-star-label').textContent = `${val} из 5`;
+        document.querySelectorAll('.star-btn').forEach(s => {
+          const sVal = Number(s.dataset.star);
+          s.classList.toggle('text-amber-400', sVal <= val);
+          s.classList.toggle('text-stone-600', sVal > val);
+        });
+      });
+    });
+
+    // Публикация нового отзыва
+    document.getElementById('review-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nameInput = document.getElementById('reviewer-name');
+      const textInput = document.getElementById('reviewer-text');
+      const name = nameInput.value.trim();
+      const text = textInput.value.trim();
+
+      if (!name || !text) return;
+
+      const reviews = loadReviews();
+      reviews.unshift({
+        name,
+        rating: state.selectedRating,
+        date: 'Только что',
+        text
+      });
+
+      saveReviews(reviews);
+      renderReviews();
+
+      nameInput.value = '';
+      textInput.value = '';
+      showToast('Спасибо! Ваш отзыв опубликован на сайте');
+    });
+
+    // Инициализация при загрузке
+    window.addEventListener('DOMContentLoaded', () => {
+      updatePricingUI();
+      renderReviews();
+    });
+  </script>
+</body>
+</html>
